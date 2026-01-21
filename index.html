@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tarot Moment</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#1e293b,#020617);
+  color:#fff;
+  font-family:Arial, sans-serif;
+  text-align:center;
+}
+
+h2{margin:15px 0}
+
+button{
+  padding:12px 22px;
+  font-size:16px;
+  margin-top:12px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  background:#fff;
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+#table{
+  display:flex;
+  justify-content:center;
+  gap:120px;
+  margin-top:25px;
+}
+
+.deck img{
+  width:150px;
+  height:auto;
+}
+
+#result{
+  margin:40px auto;
+  max-width:1000px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:18px;
+}
+
+.card img{
+  width:140px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🔮 TAROT MOMENT</h2>
+
+<div id="table">
+  <div class="deck">
+    <img id="deck1" src="images/1/(61).jpg"><br>
+    <button id="btn1" onclick="toggle1()">CHẠY & DỪNG</button>
+  </div>
+
+  <div class="deck">
+    <img id="deck2" src="images/2/(75).jpg"><br>
+    <button id="btn2" onclick="toggle2()" disabled>CHẠY & DỪNG</button>
+  </div>
+</div>
+
+<div id="result"></div>
+
+<script>
+let run1=false, run2=false;
+let timer1, timer2;
+
+let pick1=[], pick2=[];
+let cur1=1, cur2=1;
+
+const max1=60;
+const max2=74;
+
+function r(n){return Math.floor(Math.random()*n)+1}
+
+// ===== BỘ TRÊN =====
+function toggle1(){
+  if(pick1.length>=5) return;
+
+  if(!run1){
+    run1=true;
+    timer1=setInterval(()=>{
+      cur1=r(max1);
+      deck1.src=`images/1/(${cur1}).jpg`;
+    },10);
+  }else{
+    clearInterval(timer1);
+    run1=false;
+    pick1.push(cur1);
+    render();
+
+    if(pick1.length===5){
+      btn1.disabled=true;
+      btn2.disabled=false;
+    }
+  }
+}
+
+// ===== BỘ DƯỚI =====
+function toggle2(){
+  if(pick2.length>=5) return;
+
+  if(!run2){
+    run2=true;
+    timer2=setInterval(()=>{
+      cur2=r(max2);
+      deck2.src=`images/2/(${cur2}).jpg`;
+    },10);
+  }else{
+    clearInterval(timer2);
+    run2=false;
+    pick2.push(cur2);
+    render();
+    if(pick2.length===5){
+      btn2.disabled=true;
+    }
+  }
+}
+
+function render(){
+  result.innerHTML="";
+
+  for(let i=0;i<5;i++){
+    const d=document.createElement("div");
+    d.className="card";
+    if(pick1[i]){
+      const img=document.createElement("img");
+      img.src=`images/1/(${pick1[i]}).jpg`;
+      d.appendChild(img);
+    }
+    result.appendChild(d);
+  }
+
+  for(let i=0;i<5;i++){
+    const d=document.createElement("div");
+    d.className="card";
+    if(pick2[i]){
+      const img=document.createElement("img");
+      img.src=`images/2/(${pick2[i]}).jpg`;
+      d.appendChild(img);
+    }
+    result.appendChild(d);
+  }
+}
+</script>
+
+</body>
+</html>
